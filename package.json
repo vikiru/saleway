@@ -1,6 +1,6 @@
 {
   "name": "saleway",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "A fake Ecommerce web app using microservice architecture.",
   "license": "MIT",
