@@ -2,7 +2,7 @@ version: 2
 
 updates:
   - package-ecosystem: npm
-    directory: /
+    directories: [/, /frontend, /services/cart]
     schedule:
       interval: weekly
     cooldown:
@@ -35,7 +35,7 @@ updates:
           - minor
           - patch
 
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directory: /services/order
     schedule:
       interval: weekly
@@ -48,7 +48,7 @@ updates:
           - minor
           - patch
 
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directory: /services/product
     schedule:
       interval: weekly
@@ -61,7 +61,7 @@ updates:
           - minor
           - patch
 
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directory: /services/rating
     schedule:
       interval: weekly
@@ -74,7 +74,7 @@ updates:
           - minor
           - patch
 
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directory: /services/user
     schedule:
       interval: weekly
@@ -86,3 +86,14 @@ updates:
         update-types:
           - minor
           - patch
+
+
+  - package-ecosystem: docker
+    directories: [/frontend, /services/cart, /services/order, /services/payment, /services/product, /services/rating, /services/user]
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
