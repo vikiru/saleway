@@ -1,20 +1,28 @@
 {
-  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "$schema": "https://unpkg.com/knip@6/schema.json",
   "ignoreDependencies": [
-    "@typescript/native",
     "tsx",
     "knip",
     "lefthook",
     "oxfmt",
     "oxlint",
     "oxlint-tailwindcss",
-    "oxlint-tsgolint",
     "semantic-release",
     "@commitlint/*",
     "@semantic-release/*",
-    "@usebruno/cli"
+    "@usebruno/cli",
+    "tsrs"
   ],
-  "ignoreBinaries": ["ruff", "mvn", "pnpm", "bru"],
+  "ignoreBinaries": [
+    "ruff",
+    "mvn",
+    "pnpm",
+    "bru",
+    "uv",
+    "go",
+    "docker",
+    "./mvnw"
+  ],
   "workspaces": {
     "frontend": {
       "entry": [
@@ -61,12 +69,20 @@
         "tailwindcss-debug-screens",
         "tailwindcss-scrollbar",
         "tw-animate-css",
-        "zustand"
+        "zustand",
+        "tsrs"
       ]
     },
     "services/cart": {
-      "entry": ["app.ts"],
-      "project": ["**/*.ts", "!prisma/**", "!generated/**", "!schema/**"],
+      "entry": [
+        "app.ts"
+      ],
+      "project": [
+        "**/*.ts",
+        "!prisma/**",
+        "!generated/**",
+        "!schema/**"
+      ],
       "ignoreDependencies": [
         "@clerk/backend",
         "@prisma/client",
@@ -82,7 +98,8 @@
         "pino",
         "pino-pretty",
         "prisma",
-        "zod"
+        "zod",
+        "tsrs"
       ]
     }
   },

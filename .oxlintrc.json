@@ -83,6 +83,7 @@
     "node_modules/**",
     "services/**/.venv/**",
     "**/generated/**",
-    "scripts/**"
+    "scripts/**",
+    "experiments/**"
   ]
 }

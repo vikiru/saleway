@@ -1,44 +1,50 @@
-commit-msg:
-  jobs:
-    - name: Validate commit message with commitlint
-      run: pnpm exec commitlint --edit $1
-
 pre-commit:
   parallel: false
   jobs:
-    - name: Format staged TypeScript and frontend files with oxfmt
-      glob: '*.{js,mjs,cjs,ts,jsx,tsx,json,css}'
-      run: pnpm oxfmt --write {staged_files}
+    - name: Format staged Node files
+      glob: '{frontend,services/cart}/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,json,css}'
+      run: pnpm exec oxfmt --write --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
-
-    - name: Format staged Python files with ruff
-      glob: 'services/**/*.py'
-      run: uvx ruff format {staged_files}
+    - name: Lint staged Node files
+      glob: '{frontend,services/cart}/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'
+      run: pnpm exec oxlint --no-error-on-unmatched-pattern {staged_files}
+    - name: Format and lint order Python files
+      root: services/order
+      glob: '**/*.py'
+      run: uv run --locked ruff format {staged_files} && uv run --locked ruff check --no-fix {staged_files}
       stage_fixed: true
-
-    - name: Lint staged TypeScript files with oxlint
-      glob: '*.{js,mjs,cjs,ts,jsx,tsx}'
-      run: pnpm oxlint {staged_files}
-
-    - name: Lint staged Python files with ruff
-      glob: 'services/**/*.py'
-      run: uvx ruff check {staged_files}
-
-    - name: Lint Java payment service
-      glob: 'services/payment/**/*.java'
+    - name: Format and lint product Python files
+      root: services/product
+      glob: '**/*.py'
+      run: uv run --locked ruff format {staged_files} && uv run --locked ruff check --no-fix {staged_files}
+      stage_fixed: true
+    - name: Format and lint rating Python files
+      root: services/rating
+      glob: '**/*.py'
+      run: uv run --locked ruff format {staged_files} && uv run --locked ruff check --no-fix {staged_files}
+      stage_fixed: true
+    - name: Format and lint user Python files
+      root: services/user
+      glob: '**/*.py'
+      run: uv run --locked ruff format {staged_files} && uv run --locked ruff check --no-fix {staged_files}
+      stage_fixed: true
+    - name: Validate staged payment service changes
+      glob: 'services/payment/**/*.{java,xml}'
       run: pnpm lint:java
 
-pre-push:
-  parallel: false
+commit-msg:
   jobs:
-    - name: TypeScript verification
-      glob: '{frontend,services/cart}/**/*.{ts,tsx}'
-      run: pnpm typecheck
+    - name: Validate commit message
+      run: pnpm exec commitlint --edit $1
 
-    - name: Python services typecheck
-      glob: 'services/{order,product,rating,user}/**/*.py'
-      run: cd services/order && uv run pyrefly check && cd ../product && uv run pyrefly check && cd ../rating && uv run pyrefly check && cd ../user && uv run pyrefly check
-
-    - name: Java payment service typecheck
-      glob: 'services/payment/**/*.java'
-      run: cd services/payment && mvn test-compile
+pre-push:
+  jobs:
+    - name: Verify TypeScript
+      glob: '{frontend,services/cart}/**/*.{ts,tsx,json,yaml,yml,prisma}'
+      run: pnpm lint:typecheck
+    - name: Verify Python services
+      glob: 'services/{order,product,rating,user}/**/*.{py,toml,lock}'
+      run: pnpm sync:python && pnpm lint:python && pnpm typecheck:python
+    - name: Verify Java payment service
+      glob: 'services/payment/**/*.{java,xml}'
+      run: pnpm test:java

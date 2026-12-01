@@ -20,7 +20,13 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["poethepoet>=0.38.0", "pyrefly>=0.55.0", "ruff>=0.14.8", "ty>=0.0.20"]
+dev = [
+    "django-stubs>=6.1.2",
+    "poethepoet>=0.38.0",
+    "pyrefly>=0.55.0",
+    "ruff>=0.14.8",
+    "ty>=0.0.20",
+]
 
 [tool.poe.tasks]
 start = "uv run gunicorn user.wsgi --bind 0.0.0.0:8002 --workers 4"
@@ -37,35 +43,63 @@ create-migrations = "uv run manage.py makemigrations"
 reset-db = "sh -c 'uv run manage.py flush --noinput && uv run manage.py migrate'"
 create-db = "psql -U vikiru -h localhost -p 5433 -d postgres -c \"CREATE DATABASE user_service;\""
 
+[tool.uv]
+exclude-newer = "7 days"
+
 [tool.pyrefly]
 preset = "basic"
+python-version = "3.13"
+project-includes = ["**/*.py"]
+search-path = ["."]
 
 [tool.ty.environment]
 python = ".venv"
+python-version = "3.13"
+root = ["."]
 
 [tool.ty.src]
 include = ["**/*.py"]
+exclude = [".venv/**", "**/__pycache__/**"]
 
 [tool.ruff]
 line-length = 120
+target-version = "py313"
 fix = true
 
 [tool.ruff.lint]
 select = [
-  # pycodestyle
   "E",
-  # Pyflakes
   "F",
-  # pyupgrade
-  "UP",
-  # flake8-bugbear
-  "B",
-  # flake8-simplify
-  "SIM",
-  # isort
   "I",
+  "UP",
+  "B",
+  "C4",
+  "DTZ",
+  "G",
+  "LOG",
+  "N",
+  "PERF",
+  "PIE",
+  "S",
+  "SIM",
+  "PT",
+  "PLW0120",
+  "PLW0602",
+  "PLW0603",
+  "PLW0604",
+  "NPY",
+  "TID",
+  "FURB",
+  "FLY",
+  "FBT",
+  "C90",
+  "RUF010",
+  "TRY201",
 ]
 ignore = ["E501", "W291"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 21
 
 [tool.ruff.lint.isort]
 known-first-party = ["services"]

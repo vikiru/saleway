@@ -1,43 +1,138 @@
+minimumReleaseAge: 10080
 packages: []
 
 allowBuilds:
+  '@clerk/shared': true
   '@prisma/client': true
   '@prisma/engines': true
   esbuild: true
+  lefthook: true
   prisma: true
+  protobufjs: true
+  sharp: true
+
 minimumReleaseAgeExclude:
-  - smol-toml@1.6.1
+  - fast-xml-parser@4.5.4 || 4.5.5 || 5.7.0
+  - next@15.5.13 || 15.5.14 || 15.5.15 || 15.5.16 || 15.5.18 || 15.5.21 || 15.5.24 || 15.5.27 || 15.5.28 || 15.5.29
+  - smol-toml@1.6.1 || 1.8.1
   - path-to-regexp@0.1.13
-  - brace-expansion@5.0.5 || 5.0.6 || 5.0.8
-  - picomatch@2.3.2 || 4.0.4
+  - brace-expansion@5.0.5 || 5.0.6 || 5.0.7 || 5.0.8 || 5.0.10 || 5.0.11 || 5.0.12
+  - picomatch@4.0.4
+  - yaml@2.8.3
   - lodash@4.17.24
-  - qs@6.15.2
+  - '@usebruno/cli@3.2.0'
+  - follow-redirects@1.15.12 || 1.16.1 || 1.16.2
+  - dompurify@3.3.4 || 3.4.0 || 3.4.9 || 3.4.11 || 3.4.16 || 3.4.17
+  - axios@1.15.0 || 1.15.1 || 1.15.2 || 1.16.0 || 1.18.0
+  - postcss@8.5.10 || 8.5.18
+  - '@clerk/shared@3.47.4 || 3.47.5'
+  - '@clerk/nextjs@6.39.2 || 6.39.3'
+  - protobufjs@7.5.5 || 7.5.6 || 7.5.8 || 7.6.3 || 8.6.5 || 8.6.6
+  - fast-uri@3.1.1 || 3.1.2 || 3.1.3 || 3.1.4 || 3.1.6 || 3.1.7 || 3.1.9
+  - '@clerk/clerk-react@5.61.6'
+  - '@clerk/backend@2.33.3'
+  - ip-address@10.1.1 || 10.7.4
+  - '@protobufjs/utf8@1.1.1'
+  - fast-xml-builder@1.1.7
+  - ws@7.5.11 || 7.5.14 || 8.20.1 || 8.23.0
+  - uuid@11.1.1
+  - js-cookie@3.0.6
+  - qs@6.15.2 || 6.15.4 || 6.16.0 || 6.16.1
+  - tmp@0.2.6
   - esbuild@0.28.1
-  - js-yaml@4.1.2
-  - morgan@1.10.2
-  - body-parser@1.20.6 || 2.3.0
-  - '@oxlint/binding-android-arm-eabi@1.86.0'
-  - '@oxlint/binding-android-arm64@1.86.0'
-  - '@oxlint/binding-darwin-arm64@1.86.0'
-  - '@oxlint/binding-darwin-x64@1.86.0'
-  - '@oxlint/binding-freebsd-x64@1.86.0'
-  - '@oxlint/binding-linux-arm-gnueabihf@1.86.0'
-  - '@oxlint/binding-linux-arm-musleabihf@1.86.0'
-  - '@oxlint/binding-linux-arm64-gnu@1.86.0'
-  - '@oxlint/binding-linux-arm64-musl@1.86.0'
-  - '@oxlint/binding-linux-ppc64-gnu@1.86.0'
-  - '@oxlint/binding-linux-riscv64-gnu@1.86.0'
-  - '@oxlint/binding-linux-riscv64-musl@1.86.0'
-  - '@oxlint/binding-linux-s390x-gnu@1.86.0'
-  - '@oxlint/binding-linux-x64-gnu@1.86.0'
-  - '@oxlint/binding-linux-x64-musl@1.86.0'
-  - '@oxlint/binding-openharmony-arm64@1.86.0'
-  - '@oxlint/binding-win32-arm64-msvc@1.86.0'
-  - '@oxlint/binding-win32-ia32-msvc@1.86.0'
-  - '@oxlint/binding-win32-x64-msvc@1.86.0'
-  - oxlint@1.86.0
+  - form-data@4.0.6
+  - '@babel/core@7.29.1'
+  - undici@7.28.0 || 7.29.1 || 7.30.1
+  - morgan@1.10.2 || 1.12.0 || 1.12.1
+  - js-yaml@4.3.0
+  - body-parser@1.20.6 || 1.20.9 || 2.3.0 || 2.4.0
+  - sharp@0.35.0 || 0.35.4 || 0.35.5
+  - '@oxlint/binding-android-arm-eabi@1.79.0'
+  - '@oxlint/binding-android-arm64@1.79.0'
+  - '@oxlint/binding-darwin-arm64@1.79.0'
+  - '@oxlint/binding-darwin-x64@1.79.0'
+  - '@oxlint/binding-freebsd-x64@1.79.0'
+  - '@oxlint/binding-linux-arm-gnueabihf@1.79.0'
+  - '@oxlint/binding-linux-arm-musleabihf@1.79.0'
+  - '@oxlint/binding-linux-arm64-gnu@1.79.0'
+  - '@oxlint/binding-linux-arm64-musl@1.79.0'
+  - '@oxlint/binding-linux-ppc64-gnu@1.79.0'
+  - '@oxlint/binding-linux-riscv64-gnu@1.79.0'
+  - '@oxlint/binding-linux-riscv64-musl@1.79.0'
+  - '@oxlint/binding-linux-s390x-gnu@1.79.0'
+  - '@oxlint/binding-linux-x64-gnu@1.79.0'
+  - '@oxlint/binding-linux-x64-musl@1.79.0'
+  - '@oxlint/binding-openharmony-arm64@1.79.0'
+  - '@oxlint/binding-win32-arm64-msvc@1.79.0'
+  - '@oxlint/binding-win32-ia32-msvc@1.79.0'
+  - '@oxlint/binding-win32-x64-msvc@1.79.0'
+  - oxlint@1.79.0
+  - '@faker-js/faker@10.4.1'
+  - csv-parse@7.0.2
+  - source-map-js@1.2.2
+  - proxy-addr@2.0.8
+  - compression@1.8.2
+  - handlebars@4.7.10
+  - zod@4.6.6
+  - postcss-selector-parser@6.1.5
+  - minimatch@11.0.1 || 11.0.8
+  - cross-spawn@7.1.0
+
 overrides:
-  body-parser@<1.20.6: ^1.20.6
-  body-parser@>=2.0.0 <2.3.0: ^2.3.0
+  '@faker-js/faker@<=10.4.0': ^10.4.1
+  '@usebruno/cli@<3.2.0': ^3.2.0
+  axios@>=1.0.0 <1.15.0: ^1.15.0
+  axios@>=1.0.0 <1.15.1: ^1.15.1
+  axios@>=1.0.0 <1.15.2: ^1.15.2
+  axios@>=1.0.0 <1.16.0: ^1.16.0
+  axios@>=1.0.0 <1.18.0: ^1.18.0
+  axios@>=1.13.0 <1.18.0: ^1.18.0
+  axios@>=1.15.0 <1.18.0: ^1.18.0
+  axios@>=1.15.1 <1.18.0: ^1.18.0
+  axios@>=1.15.2 <1.18.0: ^1.18.0
+  axios@>=1.7.0 <1.16.0: ^1.16.0
+  axios@>=1.7.0 <1.18.0: ^1.18.0
   brace-expansion@<=5.0.7: ^5.0.8
-  qs@>=6.11.1 <=6.15.1: ^6.15.2
+  brace-expansion@>=3.0.0 <5.0.7: ^5.0.7
+  brace-expansion@>=4.0.0 <5.0.10: ^5.0.10
+  brace-expansion@>=4.0.0 <5.0.11: ^5.0.11
+  brace-expansion@>=4.0.0 <5.0.12: ^5.0.12
+  brace-expansion@>=4.0.0 <5.0.9: ^5.0.9
+  compression@<1.8.2: ^1.8.2
+  cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
+  csv-parse@<7.0.2: ^7.0.2
+  fast-xml-parser@<5.7.0: ^5.7.0
+  fast-xml-parser@>=4.0.0-beta.0 <4.5.4: ^4.5.4
+  fast-xml-parser@>=4.0.0-beta.3 <4.5.5: ^4.5.5
+  fast-xml-parser@>=4.1.3 <4.5.4: ^4.5.4
+  follow-redirects@>=1.16.0 <1.16.1: ^1.16.1
+  follow-redirects@>=1.16.0 <=1.16.1: ^1.16.2
+  form-data@>=4.0.0 <4.0.6: ^4.0.6
+  ip-address@<=10.7.3: ^10.7.4
+  js-yaml@>=4.0.0 <4.3.0: ^4.3.0
+  morgan@<1.12.0: ^1.12.0
+  morgan@<1.12.1: ^1.12.1
+  nanoid@<3.3.16: ^3.3.16
+  nanoid@<3.3.18: ^3.3.18
+  postcss-selector-parser@<6.1.5: ^6.1.5
+  postcss@<8.5.10: ^8.5.10
+  postcss@<=8.5.17: ^8.5.18
+  protobufjs@>=8.0.0 <=8.6.5: ^8.6.6
+  protobufjs@>=8.2.0 <=8.6.4: ^8.6.5
+  proxy-addr@>=1.1.0 <2.0.8: ^2.0.8
+  smol-toml@<=1.8.0: ^1.8.1
+  source-map-js@>=1.0.0 <1.2.2: ^1.2.2
+  uuid@<11.1.1: ^11.1.1
+  zod@<4.6.6: ^4.6.6
+  undici@>=7.0.0 <7.30.1: ^7.30.1
+  dompurify@<=3.4.16: ^3.4.17
+  fast-uri@>=3.0.0 <3.1.9: ^3.1.9
+  next@>=10.0.0 <15.5.29: ^15.5.29
+  qs@>=2.2.5 <6.16.1: ^6.16.1
+  sharp@<0.35.5: ^0.35.5
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8
+  ws@>=7.0.0 <7.5.14: ^7.5.14
+  ws@>=8.0.0 <8.23.0: ^8.23.0
+  body-parser@<1.20.9: ^1.20.9
+  body-parser@>=2.0.0 <2.4.0: ^2.4.0
+  handlebars@>=3.0.0 <=4.7.9: ^4.7.10

@@ -25,5 +25,5 @@
     "functions": ["clsx", "cn", "cva"],
     "preserveWhitespace": true
   },
-  "ignorePatterns": ["dist/**", ".next/**", "node_modules/**", "**/generated/**", "**/.venv/**"]
+  "ignorePatterns": ["dist/**", ".next/**", "node_modules/**", "**/generated/**", "**/.venv/**", "**/uv.lock", "**/pnpm-lock.yaml", "experiments/**", "**/*.md", "**/*.mdx", "services/product/data/**"]
 }

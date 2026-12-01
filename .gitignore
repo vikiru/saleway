@@ -1,13 +1,14 @@
+*.md
+plans
+todos.md
+experiments/
 .astro
 .docusaurus
 # clerk configuration (can include secrets)
 /.clerk/
 
-todos.md
-*.md
 !README.md
 !services/*/README.md
-plans
 dist
 build
 
@@ -345,6 +346,15 @@ replay_pid*
 # Built Visual Studio Code Extensions
 *.vsix
 
+.ruff_cache
+
+# Kubernetes Secrets
+infra/k8s/secrets.yaml
+infra/k8s/base/secrets.yaml
+*-secret.yaml
+*.pem
+*.key
+
 openspec
 .agents
 .agent
@@ -378,8 +388,7 @@ skills-lock.json
 .claude
 .continue
 .trae
-.cline 
-.agent
+.cline
 .amazonq
 .augment
 .clinerules
@@ -393,11 +402,4 @@ skills-lock.json
 .iflow
 .qoder
 .roo
-.ruff_cache
-
-# Kubernetes Secrets
-infra/k8s/secrets.yaml
-infra/k8s/base/secrets.yaml
-*-secret.yaml
-*.pem
-*.key
+.zvec-grep
