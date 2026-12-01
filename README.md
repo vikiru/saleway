@@ -395,6 +395,8 @@ To run microservices locally without full containerization:
 
 ## 📜 Available Scripts
 
+Run `pnpm sync:python` to install the locked Python development dependencies, then run `pnpm check` for the shared checks.
+
 1. Lint TypeScript and frontend files using [Oxlint](https://oxc.rs/docs/guide/usage/linter.html).
 
 ```bash
