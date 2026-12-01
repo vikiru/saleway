@@ -17,6 +17,6 @@ class ErrorResponse(BaseModel):
 
 
 class ServiceResponse[T]:
-    def __init__(self, data: T = None, error: str = ''):
+    def __init__(self, data: T | None = None, error: str = '') -> None:
         self.data = data
         self.error = error

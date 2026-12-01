@@ -20,21 +20,24 @@ def prepare_input_product_str(products: list[RawProduct]) -> list[str]:
     return batches
 
 
-def save_batch_progress(completed_batches):
+def save_batch_progress(completed_batches: list[int]) -> None:
     track_path = os.path.join(project_root, 'services', 'product', 'data', 'batch_progress.json')
     with open(track_path, 'w') as f:
         json.dump(completed_batches, f)
 
 
-def load_successful_batches():
+def load_successful_batches() -> list[int]:
     track_path = os.path.join(project_root, 'services', 'product', 'data', 'batch_progress.json')
     if os.path.exists(track_path):
         with open(track_path) as f:
-            return json.load(f)
+            batches: object = json.load(f)
+        if isinstance(batches, list) and all(isinstance(index, int) for index in batches):
+            return batches
+        raise ValueError('Batch progress must contain a list of integers')
     return []
 
 
-def save_successful_batch(batch_index):
+def save_successful_batch(batch_index: int) -> None:
     track_path = os.path.join(project_root, 'services', 'product', 'data', 'batch_progress.json')
     successful = load_successful_batches()
     if batch_index not in successful:
@@ -105,7 +108,7 @@ def generate_product_info(batches: list[str]) -> list[str]:
             completed_batches.append(batch_index - 1)
 
         except Exception as e:
-            print(f'\nError processing batch {i}: {str(e)}')
+            print(f'\nError processing batch {i}: {e!s}')
 
             if 'RESOURCE_EXHAUSTED' in str(e) or 'quota' in str(e).lower():
                 print('Daily quota exceeded! Saving progress and exiting...')
