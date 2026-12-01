@@ -1,8 +1,10 @@
 import os
+from collections.abc import Callable
 from functools import wraps
 
 import jwt
-from flask import jsonify, request
+from flask import g, jsonify, request
+from flask.typing import ResponseReturnValue
 from jwt import PyJWKClient
 
 issuer_url = os.environ.get('CLERK_ISSUER_URL', '')
@@ -14,9 +16,9 @@ except Exception:
     jwk_client = None
 
 
-def jwt_required(f):
+def jwt_required[**P](f: Callable[P, ResponseReturnValue]) -> Callable[P, ResponseReturnValue]:
     @wraps(f)
-    def decorated(*args, **kwargs):
+    def decorated(*args: P.args, **kwargs: P.kwargs) -> ResponseReturnValue:
         if not jwk_client:
             return jsonify({'success': False, 'error': 'Auth not configured properly'}), 500
 
@@ -25,7 +27,7 @@ def jwt_required(f):
             return jsonify({'success': False, 'error': 'Missing Authorization Header'}), 401
 
         parts = auth_header.split()
-        if parts[0].lower() != 'bearer' or len(parts) != 2:
+        if len(parts) != 2 or parts[0].lower() != 'bearer':
             return jsonify({'success': False, 'error': 'Invalid Authorization Header format'}), 401
 
         token = parts[1]
@@ -37,7 +39,7 @@ def jwt_required(f):
                 algorithms=['RS256'],
             )
             # Attach user ID to request context
-            request.user_id = data.get('sub')
+            g.user_id = data.get('sub')
         except jwt.PyJWTError:
             return jsonify({'success': False, 'error': 'Invalid or expired token'}), 401
 

@@ -5,7 +5,7 @@ from .models import EcommerceUser as EcommerceUserModel
 from .models import EcommerceUserCreate, EcommerceUserInput
 
 
-def create_user(payload: EcommerceUserCreate) -> ServiceResponse:
+def create_user(payload: EcommerceUserCreate) -> ServiceResponse[dict[str, object]]:
     try:
         if get_user_by_email(payload.email):
             return ServiceResponse(
@@ -38,7 +38,7 @@ def create_user(payload: EcommerceUserCreate) -> ServiceResponse:
         return ServiceResponse(data={}, error=str(e))
 
 
-def modify_user(clerk_user_id: str, updated_user: EcommerceUserInput) -> ServiceResponse:
+def modify_user(clerk_user_id: str, updated_user: EcommerceUserInput) -> ServiceResponse[dict[str, object]]:
     try:
         user = get_user_by_clerk_id(clerk_user_id)
         if not user:
@@ -55,7 +55,7 @@ def modify_user(clerk_user_id: str, updated_user: EcommerceUserInput) -> Service
         return ServiceResponse(data={}, error=str(e))
 
 
-def remove_user(clerk_user_id: str) -> ServiceResponse:
+def remove_user(clerk_user_id: str) -> ServiceResponse[dict[str, object]]:
     try:
         user = get_user_by_clerk_id(clerk_user_id)
 
@@ -69,17 +69,17 @@ def remove_user(clerk_user_id: str) -> ServiceResponse:
         return ServiceResponse(data={}, error=str(e))
 
 
-def get_user_by_clerk_id(clerk_user_id: str) -> EcommerceUserModel:
+def get_user_by_clerk_id(clerk_user_id: str) -> EcommerceUserModel | None:
     return EcommerceUserModel.objects.filter(clerk_user_id=clerk_user_id).first()
 
 
-def get_user_by_id(id: int) -> EcommerceUserModel:
-    return EcommerceUserModel.objects.filter(id=id).first()
+def get_user_by_id(user_id: int) -> EcommerceUserModel | None:
+    return EcommerceUserModel.objects.filter(id=user_id).first()
 
 
-def get_user_by_username(username: str) -> EcommerceUserModel:
+def get_user_by_username(username: str) -> EcommerceUserModel | None:
     return EcommerceUserModel.objects.filter(username=username).first()
 
 
-def get_user_by_email(email: str) -> EcommerceUserModel:
+def get_user_by_email(email: str) -> EcommerceUserModel | None:
     return EcommerceUserModel.objects.filter(email=email).first()

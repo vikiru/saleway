@@ -1,7 +1,5 @@
 from flask import Blueprint, jsonify, request
 from pydantic import ValidationError
-from sqlalchemy.orm import selectinload
-from sqlmodel import select
 
 from auth import jwt_required
 from database import get_session
@@ -15,6 +13,7 @@ from services import (
     get_order_item,
     get_orders_by_user_id,
     remove_item_from_order,
+    select_orders_with_items,
     update_order_status,
 )
 
@@ -32,7 +31,7 @@ def create_order_route():
         validated_data = OrderCreate.model_validate(payload)
 
         with get_session() as session:
-            new_order: Order = create_order(
+            new_order = create_order(
                 session=session,
                 user_id=validated_data.user_id,
                 items_data=validated_data.items,
@@ -205,7 +204,7 @@ def update_order_route(order_id: int):
 def get_order_by_stripe_session_route(session_id: str):
     try:
         with get_session() as session:
-            statement = select(Order).options(selectinload(Order.items)).where(Order.stripe_session_id == session_id)
+            statement = select_orders_with_items().where(Order.stripe_session_id == session_id)
             order = session.exec(statement).first()
 
         if not order:

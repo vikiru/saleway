@@ -1,7 +1,10 @@
 from models import Order, OrderItem, OrderItemRead, OrderRead
 
 
-def serialize_order(order: Order) -> dict:
+def serialize_order(order: Order) -> dict[str, object]:
+    if order.id is None:
+        raise ValueError('Cannot serialize an order before it is saved')
+
     return OrderRead(
         id=order.id,
         user_id=order.user_id,
@@ -30,7 +33,7 @@ def serialize_order(order: Order) -> dict:
     ).model_dump()
 
 
-def serialize_order_item(item: OrderItem) -> dict:
+def serialize_order_item(item: OrderItem) -> dict[str, object]:
     return {
         'id': item.id,
         'product_id': item.product_id,

@@ -52,7 +52,7 @@ class EcommerceUserOutput(Schema):
     email: str
 
     @staticmethod
-    def from_user(user: 'EcommerceUser'):
+    def from_user(user: EcommerceUser) -> 'EcommerceUserOutput':
         return EcommerceUserOutput(
             id=user.clerk_user_id,
             first_name=user.first_name,

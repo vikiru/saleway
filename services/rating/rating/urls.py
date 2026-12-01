@@ -16,7 +16,7 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.http import JsonResponse
+from django.http import HttpRequest, JsonResponse
 from django.urls import path
 
 from .api import api
@@ -24,7 +24,7 @@ from .api import api
 API_VERSION = 'v1'
 
 
-def health_check(request):
+def health_check(request: HttpRequest) -> JsonResponse:
     return JsonResponse({'message': 'Rating service is running.'})
 
 

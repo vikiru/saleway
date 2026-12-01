@@ -1,11 +1,20 @@
 from datetime import datetime, timedelta
 from decimal import Decimal
 
-from sqlalchemy.orm import selectinload
+from sqlalchemy.orm import InstrumentedAttribute, selectinload
 from sqlmodel import Session, select
+from sqlmodel.sql.expression import SelectOfScalar
 
 from models import Order, OrderItem, OrderItemCreate, OrderStatus
 from serializers import serialize_order, serialize_order_item
+
+
+def select_orders_with_items() -> SelectOfScalar[Order]:
+    # SQLModel exposes a SQLAlchemy descriptor on the class and a list on instances.
+    items: object = Order.items
+    if not isinstance(items, InstrumentedAttribute):
+        raise TypeError('Order.items is not mapped as a relationship')
+    return select(Order).options(selectinload(items))
 
 
 def get_order_item(session: Session, order_id: int, item_id: int):
@@ -48,9 +57,9 @@ def remove_item_from_order(session: Session, order_id: int, item_id: int):
         session.delete(item)
         session.commit()
         return True
-    except Exception as e:
+    except Exception:
         session.rollback()
-        raise e
+        raise
 
 
 def create_order(
@@ -108,22 +117,22 @@ def create_order(
 
 def get_order_by_id(session: Session, order_id: int):
     try:
-        statement = select(Order).options(selectinload(Order.items)).where(Order.id == order_id)
+        statement = select_orders_with_items().where(Order.id == order_id)
         order = session.exec(statement).first()
 
         return serialize_order(order) if order else None
     except Exception as e:
-        raise Exception(f'Failed to get order by ID: {str(e)}') from e
+        raise Exception(f'Failed to get order by ID: {e!s}') from e
 
 
 def get_orders_by_user_id(session: Session, user_id: str):
     try:
-        statement = select(Order).options(selectinload(Order.items)).where(Order.user_id == user_id)
+        statement = select_orders_with_items().where(Order.user_id == user_id)
         orders = session.exec(statement).all()
 
         return [serialize_order(order) for order in orders]
     except Exception as e:
-        raise Exception(f'Failed to get orders by user ID: {str(e)}') from e
+        raise Exception(f'Failed to get orders by user ID: {e!s}') from e
 
 
 def update_order_status(session: Session, order_id: int, new_status: OrderStatus):
@@ -139,7 +148,7 @@ def update_order_status(session: Session, order_id: int, new_status: OrderStatus
         session.refresh(order, ['items'])
         return serialize_order(order)
     except Exception as e:
-        raise Exception(f'Failed to update order status: {str(e)}') from e
+        raise Exception(f'Failed to update order status: {e!s}') from e
 
 
 def delete_order(session: Session, order_id: int) -> bool:
@@ -152,4 +161,4 @@ def delete_order(session: Session, order_id: int) -> bool:
         return True
     except Exception as e:
         session.rollback()
-        raise Exception(f'Failed to delete order: {str(e)}') from e
+        raise Exception(f'Failed to delete order: {e!s}') from e

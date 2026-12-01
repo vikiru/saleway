@@ -1,3 +1,4 @@
+from django.http import HttpRequest
 from ninja import NinjaAPI
 
 from .definitions import ErrorResponse, SuccessResponse
@@ -16,7 +17,9 @@ api = NinjaAPI()
 
 
 @api.post('/users')
-def post_user(request, payload: EcommerceUserCreate) -> SuccessResponse[dict] | ErrorResponse:
+def post_user(
+    request: HttpRequest, payload: EcommerceUserCreate
+) -> SuccessResponse[dict[str, object] | None] | ErrorResponse:
     try:
         response = create_user(payload)
 
@@ -25,12 +28,12 @@ def post_user(request, payload: EcommerceUserCreate) -> SuccessResponse[dict] | 
         else:
             return SuccessResponse(success=True, message='User successfully created.', data=response.data)
     except Exception as e:
-        print(f'Error: {str(e)}')
+        print(f'Error: {e!s}')
         return ErrorResponse(success=False, error='An unexpected error occurred.')
 
 
 @api.get('/users/{user_id}')
-def get_user(request, user_id: str) -> SuccessResponse[dict] | ErrorResponse:
+def get_user(request: HttpRequest, user_id: str) -> SuccessResponse[dict[str, object]] | ErrorResponse:
     try:
         user = get_user_by_clerk_id(user_id)
 
@@ -47,12 +50,14 @@ def get_user(request, user_id: str) -> SuccessResponse[dict] | ErrorResponse:
 
         return SuccessResponse(success=True, message='User retrieved successfully.', data=user_data)
     except Exception as e:
-        print(f'Error: {str(e)}')
+        print(f'Error: {e!s}')
         return ErrorResponse(success=False, error='An unexpected error occurred.')
 
 
 @api.put('/users/{user_id}')
-def update_user(request, user_id: str, payload: EcommerceUserInput) -> SuccessResponse[dict] | ErrorResponse:
+def update_user(
+    request: HttpRequest, user_id: str, payload: EcommerceUserInput
+) -> SuccessResponse[dict[str, object] | None] | ErrorResponse:
     try:
         response = modify_user(user_id, payload)
 
@@ -61,12 +66,12 @@ def update_user(request, user_id: str, payload: EcommerceUserInput) -> SuccessRe
         else:
             return SuccessResponse(success=True, message='User updated successfully.', data=response.data)
     except Exception as e:
-        print(f'Error: {str(e)}')
+        print(f'Error: {e!s}')
         return ErrorResponse(success=False, error='An unexpected error occurred.')
 
 
 @api.delete('/users/{user_id}')
-def delete_user(request, user_id: str) -> SuccessResponse[dict] | ErrorResponse:
+def delete_user(request: HttpRequest, user_id: str) -> SuccessResponse[dict[str, object]] | ErrorResponse:
     try:
         response = remove_user(user_id)
 
@@ -75,5 +80,5 @@ def delete_user(request, user_id: str) -> SuccessResponse[dict] | ErrorResponse:
         else:
             return SuccessResponse(success=True, message='User successfully deleted.', data={})
     except Exception as e:
-        print(f'Error: {str(e)}')
+        print(f'Error: {e!s}')
         return ErrorResponse(success=False, error='An unexpected error occurred.')

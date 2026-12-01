@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import TypedDict, override
 
 from django.db import models
 from ninja import Schema
@@ -20,7 +21,8 @@ class UserReview(models.Model):
             models.CheckConstraint(condition=models.Q(rating__gte=0) & models.Q(rating__lte=5), name='rating_range')
         ]
 
-    def __str__(self):
+    @override
+    def __str__(self) -> str:
         return f'{self.user_id} - {self.product_id}'
 
 
@@ -58,6 +60,18 @@ class UserReviewUpdateInput(Schema):
     date_purchased: datetime | None = None
 
 
+class UserReviewData(TypedDict):
+    id: int
+    user_id: str
+    product_id: int
+    title: str
+    author: str
+    review: str
+    rating: float
+    date_reviewed: datetime
+    date_purchased: datetime
+
+
 class UserReviewOutput(Schema):
     id: int
     user_id: str
@@ -69,7 +83,7 @@ class UserReviewOutput(Schema):
     date_reviewed: datetime
     date_purchased: datetime
 
-    def to_dict(self):
+    def to_dict(self) -> UserReviewData:
         return {
             'id': self.id,
             'user_id': self.user_id,
