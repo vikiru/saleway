@@ -24,7 +24,7 @@ export function useCreateCartItem() {
       return result.data;
     },
     onSuccess: (_, { userId }) => {
-      queryClient.invalidateQueries({ queryKey: cartKeys.single(userId) });
+      return queryClient.invalidateQueries({ queryKey: cartKeys.single(userId) });
     },
   });
 }
@@ -50,7 +50,7 @@ export function useUpdateCartItem() {
       return result.data;
     },
     onSuccess: (_, { userId }) => {
-      queryClient.invalidateQueries({ queryKey: cartKeys.single(userId) });
+      return queryClient.invalidateQueries({ queryKey: cartKeys.single(userId) });
     },
   });
 }
@@ -66,7 +66,7 @@ export function useRemoveCartItem() {
       return result.data;
     },
     onSuccess: (_, { userId }) => {
-      queryClient.invalidateQueries({ queryKey: cartKeys.single(userId) });
+      return queryClient.invalidateQueries({ queryKey: cartKeys.single(userId) });
     },
   });
 }
@@ -82,7 +82,7 @@ export function useClearCart() {
       return result.data;
     },
     onSuccess: (_, userId) => {
-      queryClient.invalidateQueries({ queryKey: cartKeys.single(userId) });
+      return queryClient.invalidateQueries({ queryKey: cartKeys.single(userId) });
     },
   });
 }
@@ -98,7 +98,7 @@ export function useSyncCart() {
       return result.data;
     },
     onSuccess: (_, { userId }) => {
-      queryClient.invalidateQueries({ queryKey: cartKeys.single(userId) });
+      return queryClient.invalidateQueries({ queryKey: cartKeys.single(userId) });
     },
   });
 }

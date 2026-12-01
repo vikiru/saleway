@@ -18,7 +18,7 @@ export function useCreateReview() {
       return result.data;
     },
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({
+      return queryClient.invalidateQueries({
         queryKey: ratingKeys.byProduct(String(variables.product_id)),
       });
     },
@@ -39,9 +39,9 @@ export function useUpdateReview(productId?: string) {
     },
     onSuccess: () => {
       if (productId) {
-        queryClient.invalidateQueries({ queryKey: ratingKeys.byProduct(productId) });
+        return queryClient.invalidateQueries({ queryKey: ratingKeys.byProduct(productId) });
       } else {
-        queryClient.invalidateQueries({ queryKey: ratingKeys.all });
+        return queryClient.invalidateQueries({ queryKey: ratingKeys.all });
       }
     },
   });
@@ -58,9 +58,9 @@ export function useDeleteReview(productId?: string) {
     },
     onSuccess: () => {
       if (productId) {
-        queryClient.invalidateQueries({ queryKey: ratingKeys.byProduct(productId) });
+        return queryClient.invalidateQueries({ queryKey: ratingKeys.byProduct(productId) });
       } else {
-        queryClient.invalidateQueries({ queryKey: ratingKeys.all });
+        return queryClient.invalidateQueries({ queryKey: ratingKeys.all });
       }
     },
   });

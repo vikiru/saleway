@@ -18,7 +18,7 @@ export function useCreateOrder() {
       return result.data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: orderKeys.all });
+      return queryClient.invalidateQueries({ queryKey: orderKeys.all });
     },
   });
 }
@@ -34,7 +34,7 @@ export function useUpdateOrderStatus() {
       return result.data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: orderKeys.all });
+      return queryClient.invalidateQueries({ queryKey: orderKeys.all });
     },
   });
 }
@@ -50,7 +50,7 @@ export function useDeleteOrder() {
       return result.data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: orderKeys.all });
+      return queryClient.invalidateQueries({ queryKey: orderKeys.all });
     },
   });
 }

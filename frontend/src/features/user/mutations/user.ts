@@ -12,7 +12,7 @@ export function useCreateUser() {
   return useMutation({
     mutationFn: (data: EcommerceUserCreate) => createUser(data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: userKeys.all });
+      return queryClient.invalidateQueries({ queryKey: userKeys.all });
     },
   });
 }
@@ -22,7 +22,7 @@ export function useUpdateUser() {
   return useMutation({
     mutationFn: ({ data }: { userId: string; data: Partial<EcommerceUserUpdate> }) => updateUser(data),
     onSuccess: (_, { userId }) => {
-      queryClient.invalidateQueries({ queryKey: userKeys.single(userId) });
+      return queryClient.invalidateQueries({ queryKey: userKeys.single(userId) });
     },
   });
 }

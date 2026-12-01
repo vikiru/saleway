@@ -12,11 +12,12 @@ declare global {
   }
 }
 
-export const clerkAuth = async (req: Request, res: Response, next: NextFunction) => {
+export const clerkAuth = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   const token = req.headers.authorization?.replace('Bearer ', '');
   if (!token) {
     const response: ServiceResponse<null> = { success: false, error: 'Unauthorized: No token provided' };
-    return res.status(401).json(response);
+    res.status(401).json(response);
+    return;
   }
 
   try {
@@ -29,6 +30,6 @@ export const clerkAuth = async (req: Request, res: Response, next: NextFunction)
     next();
   } catch {
     const response: ServiceResponse<null> = { success: false, error: 'Unauthorized: Invalid token' };
-    return res.status(401).json(response);
+    res.status(401).json(response);
   }
 };

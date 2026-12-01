@@ -13,8 +13,10 @@ export function useCheckout() {
   return useMutation({
     mutationFn: (request: CheckoutSessionRequest) => createCheckoutAction(request),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: orderKeys.all });
-      queryClient.invalidateQueries({ queryKey: cartKeys.all });
+      return Promise.all([
+        queryClient.invalidateQueries({ queryKey: orderKeys.all }),
+        queryClient.invalidateQueries({ queryKey: cartKeys.all }),
+      ]);
     },
   });
 }
@@ -24,7 +26,7 @@ export function useRefund() {
   return useMutation({
     mutationFn: (request: RefundRequest) => processRefundAction(request),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: orderKeys.all });
+      return queryClient.invalidateQueries({ queryKey: orderKeys.all });
     },
   });
 }
