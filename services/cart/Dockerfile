@@ -2,12 +2,12 @@
 FROM node:22-slim AS base
 
 # Install pnpm via corepack
-RUN corepack enable && corepack prepare pnpm@9.x --activate
+RUN corepack enable && corepack prepare pnpm@11.20.0 --activate
 ENV COREPACK_ENABLE_PROJECT_SPEC=0
 ENV CI=true
 
 # Install OpenSSL for Prisma
-RUN apt-get update && apt-get install -y openssl wget && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends openssl wget && rm -rf /var/lib/apt/lists/*
 
 # Create non-root user
 RUN groupadd -g 1001 nodejs && useradd -u 1001 -g nodejs -s /bin/sh appuser
@@ -23,7 +23,7 @@ COPY pnpm-lock.yaml package.json pnpm-workspace.yaml ./
 
 # Install all dependencies (including devDependencies for tsx)
 RUN pnpm fetch
-RUN pnpm install --no-frozen-lockfile
+RUN pnpm install --frozen-lockfile --ignore-scripts
 
 # Generate Prisma client
 RUN pnpm prisma generate

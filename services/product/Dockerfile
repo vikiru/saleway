@@ -2,7 +2,7 @@
 FROM python:3.13-slim-bookworm AS builder
 
 # Pin uv version
-COPY --from=ghcr.io/astral-sh/uv:0.5 /uv /bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /bin/uv
 
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
 
@@ -10,13 +10,13 @@ WORKDIR /app
 
 # Install dependencies
 COPY pyproject.toml uv.lock ./
-RUN uv sync --no-dev --frozen
+RUN uv sync --no-dev --locked
 
 # Stage 2: Runtime
 FROM python:3.13-slim-bookworm
 
 # Create non-root user
-RUN apt-get update && apt-get install -y wget && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends wget && rm -rf /var/lib/apt/lists/*
 RUN groupadd -r appgroup -g 1001 && useradd -r -u 1001 -g appgroup appuser
 
 WORKDIR /app
