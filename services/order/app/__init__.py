@@ -13,7 +13,7 @@ def create_app():
 
     Compress(app)
     frontend_url = os.environ.get('FRONTEND_URL', 'http://localhost:3000')
-    CORS(app, origins=[frontend_url, "http://localhost"])
+    CORS(app, origins=[frontend_url, 'http://localhost'])
 
     @app.route('/api/v1/health')
     def health_check():
